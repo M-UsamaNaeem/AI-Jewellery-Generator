@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Free Design Studio - LuxeGem AI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #6b21a8;
+      --primary-light: #9333ea;
+      --primary-dark: #4c1d95;
+      --gold: #d4af37;
+      --gold-light: #f4d03f;
+      --dark: #0f0f1a;
+      --dark-light: #1a1a2e;
+      --glass: rgba(255, 255, 255, 0.1);
+      --glass-border: rgba(255, 255, 255, 0.2);
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #0f0f1a 0%, #1a1a2e 50%, #2d1b4e 100%);
+      color: #fff;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .bg-animation {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      overflow: hidden;
+    }
+
+    .bg-animation::before {
+      content: '';
+      position: absolute;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle at 20% 80%, rgba(107, 33, 168, 0.3) 0%, transparent 50%),
+                  radial-gradient(circle at 80% 20%, rgba(212, 175, 55, 0.15) 0%, transparent 50%),
+                  radial-gradient(circle at 40% 40%, rgba(147, 51, 234, 0.2) 0%, transparent 40%);
+      animation: bgMove 20s ease-in-out infinite;
+    }
+
+    @keyframes bgMove {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(-50px, -50px); }
+    }
+
+    .navbar {
+      background: rgba(15, 15, 26, 0.8);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--glass-border);
+      padding: 1rem 2rem;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .navbar-content {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: rgba(255, 255, 255, 0.8);
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold-light);
+    }
+
+    .main-content {
+      padding: 8rem 2rem 4rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .studio-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .studio-header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, #fff, var(--gold-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .studio-header p {
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 1.1rem;
+    }
+
+    .tier-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      padding: 0.5rem 1.5rem;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .studio-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    .input-panel {
+      background: var(--glass);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 2rem;
+    }
+
+    .input-panel h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 1rem;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--glass-border);
+      border-radius: 10px;
+      color: white;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--gold);
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .form-control::placeholder {
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    textarea.form-control {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .style-options {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .style-option {
+      background: rgba(255, 255, 255, 0.05);
+      border: 2px solid var(--glass-border);
+      border-radius: 10px;
+      padding: 1rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .style-option:hover {
+      border-color: var(--primary-light);
+    }
+
+    .style-option.active {
+      border-color: var(--gold);
+      background: rgba(212, 175, 55, 0.1);
+    }
+
+    .style-option i {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+      color: var(--gold);
+    }
+
+    .style-option span {
+      display: block;
+      font-size: 0.9rem;
+    }
+
+    .btn-generate {
+      width: 100%;
+      padding: 1.2rem;
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      border: none;
+      border-radius: 10px;
+      color: white;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn-generate:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 15px 30px rgba(107, 33, 168, 0.4);
+    }
+
+    .btn-generate:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .preview-panel {
+      background: var(--glass);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .preview-panel h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .preview-area {
+      flex: 1;
+      background: rgba(0, 0, 0, 0.3);
+      border: 2px dashed var(--glass-border);
+      border-radius: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 400px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .preview-placeholder {
+      text-align: center;
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    .preview-placeholder i {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      color: var(--gold);
+    }
+
+    .preview-image {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: none;
+    }
+
+    .loading-spinner {
+      display: none;
+      text-align: center;
+    }
+
+    .spinner {
+      width: 50px;
+      height: 50px;
+      border: 3px solid rgba(255, 255, 255, 0.1);
+      border-top-color: var(--gold);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin: 0 auto 1rem;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .btn-action {
+      flex: 1;
+      padding: 1rem;
+      border: none;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn-download {
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: var(--dark);
+    }
+
+    .btn-download:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(212, 175, 55, 0.3);
+    }
+
+    .btn-regenerate {
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+      border: 1px solid var(--glass-border);
+    }
+
+    .btn-regenerate:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .upgrade-banner {
+      grid-column: 1 / -1;
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(212, 175, 55, 0.05));
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      border-radius: 15px;
+      padding: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 2rem;
+    }
+
+    .upgrade-banner-content h4 {
+      font-family: 'Playfair Display', serif;
+      margin-bottom: 0.5rem;
+    }
+
+    .upgrade-banner-content p {
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 0.9rem;
+    }
+
+    .btn-upgrade {
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: var(--dark);
+      padding: 0.75rem 2rem;
+      border: none;
+      border-radius: 50px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn-upgrade:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(212, 175, 55, 0.3);
+    }
+
+    @media (max-width: 968px) {
+      .studio-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .studio-header h1 {
+        font-size: 2rem;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="bg-animation"></div>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="navbar-content">
+    <div class="logo">LuxeGem AI</div>
+    <ul class="nav-links">
+      <li><a href="./index.html">Home</a></li>
+      <li><a href="./design.html">Plans</a></li>
+      <li><a href="./index.html#gallery">Gallery</a></li>
+      <li><a href="./Login.html">Login</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- Main Content -->
+<div class="main-content">
+  <div class="studio-header">
+    <span class="tier-badge">FREE TIER</span>
+    <h1>Design Studio</h1>
+    <p>Create stunning jewelry designs with AI. No account required.</p>
+  </div>
+
+  <div class="studio-grid">
+    <!-- Input Panel -->
+    <div class="input-panel">
+      <h3>Design Your Jewelry</h3>
+      
+      <div class="form-group">
+        <label>Describe Your Design</label>
+        <textarea class="form-control" id="promptInput" placeholder="e.g., A elegant silver necklace with a sapphire pendant, modern minimalist style..."></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>Jewelry Type</label>
+        <select class="form-control" id="jewelryType">
+          <option value="necklace">Necklace</option>
+          <option value="ring">Ring</option>
+          <option value="earrings">Earrings</option>
+          <option value="bracelet">Bracelet</option>
+          <option value="brooch">Brooch</option>
+          <option value="pendant">Pendant</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Style</label>
+        <div class="style-options">
+          <div class="style-option active" data-style="classic">
+            <i class="fas fa-crown"></i>
+            <span>Classic</span>
+          </div>
+          <div class="style-option" data-style="modern">
+            <i class="fas fa-gem"></i>
+            <span>Modern</span>
+          </div>
+          <div class="style-option" data-style="vintage">
+            <i class="fas fa-hourglass"></i>
+            <span>Vintage</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Material</label>
+        <select class="form-control" id="material">
+          <option value="gold">Gold</option>
+          <option value="silver">Silver</option>
+          <option value="platinum">Platinum</option>
+          <option value="rose-gold">Rose Gold</option>
+        </select>
+      </div>
+
+      <button class="btn-generate" id="generateBtn" onclick="generateDesign()">
+        <i class="fas fa-magic"></i> Generate Design
+      </button>
+    </div>
+
+    <!-- Preview Panel -->
+    <div class="preview-panel">
+      <h3>Preview</h3>
+      <div class="preview-area" id="previewArea">
+        <div class="preview-placeholder" id="placeholder">
+          <i class="fas fa-image"></i>
+          <p>Your design will appear here</p>
+        </div>
+        <div class="loading-spinner" id="loadingSpinner">
+          <div class="spinner"></div>
+          <p>Generating your design...</p>
+        </div>
+        <img class="preview-image" id="previewImage" alt="Generated Jewelry">
+      </div>
+      <div class="action-buttons">
+        <button class="btn-action btn-download" id="downloadBtn" onclick="downloadDesign()" disabled>
+          <i class="fas fa-download"></i> Download
+        </button>
+        <button class="btn-action btn-regenerate" onclick="generateDesign()">
+          <i class="fas fa-redo"></i> Regenerate
+        </button>
+      </div>
+    </div>
+
+    <!-- Upgrade Banner -->
+    <div class="upgrade-banner">
+      <div class="upgrade-banner-content">
+        <h4>Upgrade to Corporate</h4>
+        <p>Unlock advanced AI models, 4K exports, 3D visualization, and unlimited designs.</p>
+      </div>
+      <button class="btn-upgrade" onclick="window.location.href='./design.html'">Upgrade Now</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Style selection
+  document.querySelectorAll('.style-option').forEach(option => {
+    option.addEventListener('click', function() {
+      document.querySelectorAll('.style-option').forEach(o => o.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+
+  // Generate design (simulated)
+  function generateDesign() {
+    const prompt = document.getElementById('promptInput').value;
+    const placeholder = document.getElementById('placeholder');
+    const loadingSpinner = document.getElementById('loadingSpinner');
+    const previewImage = document.getElementById('previewImage');
+    const generateBtn = document.getElementById('generateBtn');
+    const downloadBtn = document.getElementById('downloadBtn');
+
+    if (!prompt.trim()) {
+      alert('Please describe your design first!');
+      return;
+    }
+
+    // Show loading
+    placeholder.style.display = 'none';
+    previewImage.style.display = 'none';
+    loadingSpinner.style.display = 'block';
+    generateBtn.disabled = true;
+    downloadBtn.disabled = true;
+
+    // Simulate API call
+    setTimeout(() => {
+      loadingSpinner.style.display = 'none';
+      previewImage.src = './img-1.jpeg'; // Using existing image as placeholder
+      previewImage.style.display = 'block';
+      generateBtn.disabled = false;
+      downloadBtn.disabled = false;
+    }, 3000);
+  }
+
+  // Download design
+  function downloadDesign() {
+    const previewImage = document.getElementById('previewImage');
+    if (previewImage.src) {
+      const link = document.createElement('a');
+      link.href = previewImage.src;
+      link.download = 'luxegem-design.png';
+      link.click();
+    }
+  }
+</script>
+
+</body>
+</html>
